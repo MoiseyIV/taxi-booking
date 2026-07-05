@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../context/AppContext'
+import { Page } from '../components/layout/Page'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { Modal } from '../components/ui/Modal'
@@ -90,7 +91,7 @@ export function CalendarPage() {
     .slice(0, 10)
 
   return (
-    <div className="px-4 pt-6 pb-4 max-w-lg mx-auto">
+    <Page>
       <h1 className="text-2xl font-bold mb-4">Calendario</h1>
 
       <Card className="mb-6">
@@ -304,6 +305,6 @@ export function CalendarPage() {
           </div>
         </div>
       </Modal>
-    </div>
+    </Page>
   )
 }

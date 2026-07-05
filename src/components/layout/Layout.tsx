@@ -12,11 +12,11 @@ const navItems = [
 export function Layout() {
   return (
     <div className="flex flex-col min-h-dvh bg-background">
-      <main className="flex-1 overflow-y-auto pb-20 safe-top">
+      <main className="flex-1 min-h-0 overflow-y-auto safe-top">
         <Outlet />
       </main>
-      <nav className="fixed bottom-0 left-0 right-0 bg-surface/95 backdrop-blur-lg border-t border-surface-light safe-bottom z-40">
-        <div className="flex justify-around items-center h-16 max-w-lg mx-auto">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-lg border-t border-surface-light">
+        <div className="flex justify-around items-center h-16 max-w-lg mx-auto safe-bottom">
           {navItems.map(({ to, icon: Icon, label }) => (
             <NavLink
               key={to}

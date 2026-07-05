@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
+import { Page } from '../components/layout/Page'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import {
@@ -40,7 +41,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="px-4 pt-6 pb-4 max-w-lg mx-auto space-y-5">
+    <Page className="space-y-5">
       <header>
         <p className="text-text-muted text-sm">{format(new Date(), 'EEEE d MMMM', { locale: it })}</p>
         <h1 className="text-2xl font-bold mt-1">
@@ -168,6 +169,6 @@ export function HomePage() {
           </div>
         </Card>
       )}
-    </div>
+    </Page>
   )
 }

@@ -40,8 +40,28 @@ body {
 
 @media (display-mode: standalone) {
   body {
-    padding-top: env(safe-area-inset-top, 0px);
+    background-color: var(--color-background);
   }
+}
+
+:root {
+  --bottom-nav-height: 4rem;
+}
+
+.page-content {
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 1.5rem);
+}
+
+.page-content-action {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem);
+}
+
+.bottom-nav-offset {
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px) + 0.75rem);
+}
+
+.sticky-bottom-action {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
 }
 
 .safe-bottom {

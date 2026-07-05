@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../context/AppContext'
+import { Page } from '../components/layout/Page'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { Modal } from '../components/ui/Modal'
@@ -136,7 +137,7 @@ export function SplitPage() {
 
   if (!editing && data.split) {
     return (
-      <div className="px-4 pt-6 pb-4 max-w-lg mx-auto">
+      <Page>
         <div className="flex items-center justify-between mb-4">
           <div>
             <h1 className="text-2xl font-bold">{data.split.name}</h1>
@@ -183,13 +184,13 @@ export function SplitPage() {
             </Card>
           ))}
         </div>
-      </div>
+      </Page>
     )
   }
 
   if (!editing) {
     return (
-      <div className="px-4 pt-6 pb-4 max-w-lg mx-auto text-center">
+      <Page className="text-center">
         <h1 className="text-2xl font-bold mb-2">Il tuo Split</h1>
         <p className="text-text-muted mb-8">
           Crea il programma di allenamento personalizzato con i tuoi giorni ed esercizi
@@ -198,12 +199,12 @@ export function SplitPage() {
           <p className="text-text-muted mb-4">Nessuno split configurato</p>
           <Button onClick={startEditing}>Crea split</Button>
         </Card>
-      </div>
+      </Page>
     )
   }
 
   return (
-    <div className="px-4 pt-6 pb-4 max-w-lg mx-auto">
+    <Page>
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-2xl font-bold">Configura Split</h1>
         <Button size="sm" onClick={saveSplit}>Salva</Button>
@@ -364,6 +365,6 @@ export function SplitPage() {
           </Button>
         </div>
       </Modal>
-    </div>
+    </Page>
   )
 }

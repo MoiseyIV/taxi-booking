@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
+import { PageAction } from '../components/layout/Page'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { ArrowLeft, Plus, Check, Trophy } from 'lucide-react'
@@ -33,12 +34,12 @@ export function WorkoutPage() {
 
   if (!day) {
     return (
-      <div className="px-4 pt-6 text-center">
+      <PageAction className="text-center">
         <p className="text-text-muted">Scheda non trovata</p>
         <Button className="mt-4" onClick={() => navigate('/split')}>
           Torna allo split
         </Button>
-      </div>
+      </PageAction>
     )
   }
 
@@ -100,7 +101,7 @@ export function WorkoutPage() {
   }
 
   return (
-    <div className="px-4 pt-6 pb-4 max-w-lg mx-auto">
+    <PageAction>
       <button
         onClick={() => navigate(-1)}
         className="flex items-center gap-1 text-text-muted mb-4 hover:text-text"
@@ -115,7 +116,7 @@ export function WorkoutPage() {
         </p>
       </header>
 
-      <div className="space-y-4 mb-24">
+      <div className="space-y-4">
         {day.exercises.map((exercise) => {
           const pr = getPR(exercise.id)
           const sets = logs[exercise.id] ?? []
@@ -197,13 +198,13 @@ export function WorkoutPage() {
         })}
       </div>
 
-      <div className="fixed bottom-20 left-0 right-0 px-4 safe-bottom">
+      <div className="fixed left-0 right-0 px-4 sticky-bottom-action z-30">
         <div className="max-w-lg mx-auto">
           <Button onClick={finishWorkout} size="lg" className="w-full shadow-lg shadow-primary/20">
             Completa allenamento
           </Button>
         </div>
       </div>
-    </div>
+    </PageAction>
   )
 }

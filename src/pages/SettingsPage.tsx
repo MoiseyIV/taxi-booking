@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
+import { Page } from '../components/layout/Page'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { Input } from '../components/ui/Input'
@@ -57,7 +58,7 @@ export function SettingsPage() {
   }
 
   return (
-    <div className="px-4 pt-6 pb-4 max-w-lg mx-auto">
+    <Page>
       <h1 className="text-2xl font-bold mb-4">Impostazioni</h1>
 
       <section className="mb-6">
@@ -175,6 +176,6 @@ export function SettingsPage() {
       <p className="text-center text-xs text-text-muted mt-8">
         GymTracker v1.0 — Fatto per la palestra
       </p>
-    </div>
+    </Page>
   )
 }
