@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
-import { PageAction } from '../components/layout/Page'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { ArrowLeft, Plus, Check, Trophy } from 'lucide-react'
@@ -34,12 +33,14 @@ export function WorkoutPage() {
 
   if (!day) {
     return (
-      <PageAction className="text-center">
-        <p className="text-text-muted">Scheda non trovata</p>
-        <Button className="mt-4" onClick={() => navigate('/split')}>
-          Torna allo split
-        </Button>
-      </PageAction>
+      <div className="flex flex-col min-h-dvh bg-background safe-top">
+        <div className="flex-1 px-4 pt-6 max-w-lg mx-auto text-center">
+          <p className="text-text-muted">Scheda non trovata</p>
+          <Button className="mt-4" onClick={() => navigate('/split')}>
+            Torna allo split
+          </Button>
+        </div>
+      </div>
     )
   }
 
@@ -101,110 +102,112 @@ export function WorkoutPage() {
   }
 
   return (
-    <PageAction>
-      <button
-        onClick={() => navigate(-1)}
-        className="flex items-center gap-1 text-text-muted mb-4 hover:text-text"
-      >
-        <ArrowLeft size={18} /> Indietro
-      </button>
+    <div className="flex flex-col min-h-dvh bg-background">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden safe-top">
+        <div className="px-4 pt-6 pb-4 max-w-lg mx-auto w-full">
+          <button
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-1 text-text-muted mb-4 hover:text-text"
+          >
+            <ArrowLeft size={18} /> Indietro
+          </button>
 
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold">{day.name}</h1>
-        <p className="text-text-muted">
-          {day.exercises.length} esercizi · Giorno {day.dayNumber}
-        </p>
-      </header>
+          <header className="mb-6">
+            <h1 className="text-2xl font-bold">{day.name}</h1>
+            <p className="text-text-muted">
+              {day.exercises.length} esercizi · Giorno {day.dayNumber}
+            </p>
+          </header>
 
-      <div className="space-y-4">
-        {day.exercises.map((exercise) => {
-          const pr = getPR(exercise.id)
-          const sets = logs[exercise.id] ?? []
-          const isDone = completed.has(exercise.id)
+          <div className="space-y-4">
+            {day.exercises.map((exercise) => {
+              const pr = getPR(exercise.id)
+              const sets = logs[exercise.id] ?? []
+              const isDone = completed.has(exercise.id)
 
-          return (
-            <Card key={exercise.id} className={isDone ? 'opacity-60' : ''}>
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <h3 className="font-semibold">{exercise.name}</h3>
-                  <p className="text-sm text-text-muted">
-                    Target: {exercise.sets} × {exercise.reps}
-                  </p>
-                  {pr && (
-                    <p className="text-xs text-primary flex items-center gap-1 mt-1">
-                      <Trophy size={12} /> PR: {pr.weight} kg × {pr.reps}
-                    </p>
-                  )}
-                  {exercise.notes && (
-                    <p className="text-xs text-text-muted mt-1">{exercise.notes}</p>
-                  )}
-                </div>
-                <button
-                  onClick={() => toggleComplete(exercise.id)}
-                  className={`p-2 rounded-full transition-colors ${
-                    isDone ? 'bg-primary text-white' : 'bg-surface-light text-text-muted'
-                  }`}
-                >
-                  <Check size={18} />
-                </button>
-              </div>
-
-              <div className="space-y-2">
-                <div className="grid grid-cols-[2rem_1fr_1fr_2rem] gap-2 text-xs text-text-muted px-1">
-                  <span>#</span>
-                  <span>Kg</span>
-                  <span>Reps</span>
-                  <span />
-                </div>
-                {sets.map((set, i) => (
-                  <div
-                    key={i}
-                    className="grid grid-cols-[2rem_1fr_1fr_2rem] gap-2 items-center"
-                  >
-                    <span className="text-sm text-text-muted text-center">{i + 1}</span>
-                    <input
-                      type="number"
-                      inputMode="decimal"
-                      placeholder="0"
-                      value={set.weight || ''}
-                      onChange={(e) =>
-                        updateSet(exercise.id, i, 'weight', parseFloat(e.target.value) || 0)
-                      }
-                      className="bg-surface-light rounded-lg px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
-                    />
-                    <input
-                      type="number"
-                      inputMode="numeric"
-                      placeholder="0"
-                      value={set.reps || ''}
-                      onChange={(e) =>
-                        updateSet(exercise.id, i, 'reps', parseInt(e.target.value) || 0)
-                      }
-                      className="bg-surface-light rounded-lg px-3 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
-                    />
-                    <span />
+              return (
+                <Card key={exercise.id} className={`overflow-hidden ${isDone ? 'opacity-60' : ''}`}>
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-semibold break-words">{exercise.name}</h3>
+                      <p className="text-sm text-text-muted">
+                        Target: {exercise.sets} × {exercise.reps}
+                      </p>
+                      {pr && (
+                        <p className="text-xs text-primary flex items-center gap-1 mt-1">
+                          <Trophy size={12} className="shrink-0" /> PR: {pr.weight} kg × {pr.reps}
+                        </p>
+                      )}
+                      {exercise.notes && (
+                        <p className="text-xs text-text-muted mt-1 break-words">{exercise.notes}</p>
+                      )}
+                    </div>
+                    <button
+                      onClick={() => toggleComplete(exercise.id)}
+                      className={`shrink-0 p-2 rounded-full transition-colors ${
+                        isDone ? 'bg-primary text-white' : 'bg-surface-light text-text-muted'
+                      }`}
+                    >
+                      <Check size={18} />
+                    </button>
                   </div>
-                ))}
-              </div>
 
-              <button
-                onClick={() => addSet(exercise.id)}
-                className="mt-2 text-sm text-primary flex items-center gap-1"
-              >
-                <Plus size={14} /> Aggiungi serie
-              </button>
-            </Card>
-          )
-        })}
+                  <div className="space-y-2">
+                    <div className="grid grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)] gap-2 text-xs text-text-muted">
+                      <span className="text-center">#</span>
+                      <span className="text-center">Kg</span>
+                      <span className="text-center">Reps</span>
+                    </div>
+                    {sets.map((set, i) => (
+                      <div
+                        key={i}
+                        className="grid grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)] gap-2 items-center"
+                      >
+                        <span className="text-sm text-text-muted text-center">{i + 1}</span>
+                        <input
+                          type="number"
+                          inputMode="decimal"
+                          placeholder="0"
+                          value={set.weight || ''}
+                          onChange={(e) =>
+                            updateSet(exercise.id, i, 'weight', parseFloat(e.target.value) || 0)
+                          }
+                          className="w-full min-w-0 bg-surface-light rounded-lg px-2 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        />
+                        <input
+                          type="number"
+                          inputMode="numeric"
+                          placeholder="0"
+                          value={set.reps || ''}
+                          onChange={(e) =>
+                            updateSet(exercise.id, i, 'reps', parseInt(e.target.value) || 0)
+                          }
+                          className="w-full min-w-0 bg-surface-light rounded-lg px-2 py-2 text-center text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    onClick={() => addSet(exercise.id)}
+                    className="mt-2 text-sm text-primary flex items-center gap-1"
+                  >
+                    <Plus size={14} /> Aggiungi serie
+                  </button>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
       </div>
 
-      <div className="fixed left-0 right-0 px-4 sticky-bottom-action z-30">
-        <div className="max-w-lg mx-auto">
-          <Button onClick={finishWorkout} size="lg" className="w-full shadow-lg shadow-primary/20">
+      <div className="shrink-0 border-t border-surface-light bg-background/95 backdrop-blur-lg px-4 pt-3 workout-footer">
+        <div className="max-w-lg mx-auto w-full">
+          <Button onClick={finishWorkout} size="lg" className="w-full">
             Completa allenamento
           </Button>
         </div>
       </div>
-    </PageAction>
+    </div>
   )
 }

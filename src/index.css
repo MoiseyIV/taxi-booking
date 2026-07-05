@@ -31,6 +31,7 @@ body {
   overscroll-behavior: none;
   -webkit-overflow-scrolling: touch;
   touch-action: manipulation;
+  overflow-x: hidden;
 }
 
 #root {
@@ -62,6 +63,10 @@ body {
 
 .sticky-bottom-action {
   bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+}
+
+.workout-footer {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
 }
 
 .safe-bottom {
