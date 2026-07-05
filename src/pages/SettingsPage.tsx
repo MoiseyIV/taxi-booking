@@ -118,15 +118,32 @@ export function SettingsPage() {
 
       <section className="mb-6">
         <h2 className="font-semibold mb-3 flex items-center gap-2">
+          <Info size={18} /> Dati e privacy
+        </h2>
+        <Card className="space-y-3">
+          <p className="text-sm text-text-muted">
+            I tuoi dati (split, calendario, peso, carichi) vengono salvati <strong className="text-text">sul tuo iPhone</strong> in modo automatico. Non servono account né internet per usarli.
+          </p>
+          <p className="text-sm text-text-muted">
+            I dati restano finché non cancelli l'app dalla Home, non svuoti i dati di Safari, o non usi "Cancella tutti i dati" qui sotto. Consigliamo un backup periodico con "Esporta dati".
+          </p>
+        </Card>
+      </section>
+
+      <section className="mb-6">
+        <h2 className="font-semibold mb-3 flex items-center gap-2">
           <Info size={18} /> Installa su iPhone
         </h2>
         <Card>
           <ol className="text-sm text-text-muted space-y-2 list-decimal list-inside">
-            <li>Apri questa pagina in Safari</li>
+            <li>Apri questa pagina in <strong className="text-text">Safari</strong> (non Chrome)</li>
             <li>Tocca il pulsante Condividi (quadrato con freccia)</li>
             <li>Seleziona "Aggiungi a Home"</li>
-            <li>L'app apparirà come un'icona sul tuo iPhone</li>
+            <li>Apri l'app <strong className="text-text">dall'icona sulla Home</strong>, non da Safari</li>
           </ol>
+          <p className="text-xs text-text-muted mt-3">
+            Avviandola dall'icona, la barra del browser viene nascosta e l'app occupa tutto lo schermo.
+          </p>
         </Card>
       </section>
 
